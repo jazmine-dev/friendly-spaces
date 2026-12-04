@@ -6,12 +6,13 @@
     <title>Friendly Spaces map</title>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-N294L2D9QJ"></script>
     <script>
-        // The Wix page records the page view. The embedded map sends interaction
-        // events only, so visits are not counted twice in the same GA4 stream.
+        // Site visits are counted by Cloudflare Web Analytics. The embedded map
+        // sends interaction events only. Analytics runs without cookies
+        // (client_storage: 'none'), so no consent banner is needed; ads stay off.
         window.dataLayer = window.dataLayer || [];
         window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
         window.gtag('consent', 'default', {
-            analytics_storage: 'denied',
+            analytics_storage: 'granted',
             ad_storage: 'denied',
             ad_user_data: 'denied',
             ad_personalization: 'denied',
@@ -20,7 +21,8 @@
         window.gtag('js', new Date());
         window.gtag('config', 'G-N294L2D9QJ', {
             send_page_view: false,
-            anonymize_ip: true
+            anonymize_ip: true,
+            client_storage: 'none'
         });
     </script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
